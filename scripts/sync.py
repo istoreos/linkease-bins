@@ -131,8 +131,11 @@ def check_feed(namespace, arch, feed, kind, route, publisher, names, apk, usign,
 
 
 def check_tree():
-    contract_file = DATA_ROOT / "bin/contract.json"
-    require(contract_file.is_file(), f"deployed whitelist contract missing: {contract_file}")
+    contract_file = ROOT / "contract.json"
+    deployed_contract = DATA_ROOT / "bin/contract.json"
+    require(contract_file.is_file(), f"Git whitelist contract missing: {contract_file}")
+    require(deployed_contract.is_file() and sha256(contract_file) == sha256(deployed_contract),
+            f"deployed whitelist contract differs from Git: {deployed_contract}")
     publisher = load_publisher()
     names = publisher.package_names(json.loads(contract_file.read_text()))
     sdk = DATA_ROOT / ".tools/sdk/staging_dir/host/bin"
