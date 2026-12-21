@@ -103,6 +103,8 @@ def prepare(aggregate, temporary):
                "--keys", str(sync.DATA_ROOT / ".keys")]
     subprocess.run(command, check=True)
     mirror = temporary / "mirror"
+    mirror.mkdir()
+    shutil.copy2(sync.ROOT / "contract.json", mirror / "contract.json")
     for namespace, arch, feed, kind, _ in sync.FEEDS:
         source = prepared / kind / arch / feed
         current = sync.feed_path(namespace, arch, feed)
