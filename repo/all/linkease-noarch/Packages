@@ -53,6 +53,17 @@ Size: 19201
 SHA256sum: e7bd8842f6f19eb55883fb8ef7a2eb17e683060b5cc838b188647caedd7003e3
 Description:  LuCI support for fastnet
 
+Package: luci-app-hermes
+Version: 1.0.1
+Depends: mise-runtime (>=0.1.1-4), libc, luci-base, luci-compat, luci-lib-taskd, curl, ca-bundle, tar, jsonfilter, mise-runtime, coreutils-timeout, coreutils-stat, libstdcpp6, libatomic1
+Section: luci
+Architecture: all
+Installed-Size: 16341
+Filename: luci-app-hermes_1.0.1_all.ipk
+Size: 17303
+SHA256sum: e8c0ac0e89570acb3ca6b5df1bddc96ec7e7a43796bcaeb9496536422c266007
+Description:  LuCI support for Hermes
+
 Package: luci-app-istoreenhance
 Version: 0.9.2-r1
 Depends: libc, istoreenhance, luci-lib-linkeaseauth, linkease-app-entry
@@ -130,6 +141,17 @@ Size: 54216
 SHA256sum: f5692963fa4ccdbbe5868766c48cac419bb745f46e1971c5a89dc56049a4fa47
 Description:  Persistent runtime environments
 
+Package: luci-app-openclawmgr
+Version: 0.1.13
+Depends: mise-runtime (>=0.1.1-2), libc, luci-base, luci-compat, luci-lib-taskd, curl, ca-bundle, tar, xz-utils, jsonfilter, git, git-http, ttyd, ks-cli, mise-runtime, coreutils-timeout, coreutils-stat, libstdcpp6, libatomic1
+Section: luci
+Architecture: all
+Installed-Size: 74766
+Filename: luci-app-openclawmgr_0.1.13_all.ipk
+Size: 75953
+SHA256sum: b719bbb0e8a8bd99753d6e3ae5e178072a18da34fe827e46d88ff8c9c5785b5d
+Description:  LuCI support for OpenClaw Launcher
+
 Package: luci-app-quickstart
 Version: 0.12.10-r1
 Depends: libc, quickstart, luci-app-store
@@ -140,6 +162,17 @@ Filename: luci-app-quickstart_0.12.10-r1_all.ipk
 Size: 408973
 SHA256sum: 1c205c2e5e2c3378eca69184ab43d7c50714a618bccb72b634b4b8ca92c534d7
 Description:  LuCI support for quickstart 
+
+Package: luci-app-sunpanel
+Version: 1.3.1-2
+Depends: libc, sunpanel
+Section: luci
+Architecture: all
+Installed-Size: 1820586
+Filename: luci-app-sunpanel_1.3.1-2_all.ipk
+Size: 1821619
+SHA256sum: 3b10d85b13ecb5fef8f13172dc95e912e039df5a131105f99637e333c40f7f17
+Description:  LuCI support for sunpanel
 
 Package: luci-i18n-agentflow-zh-cn
 Version: git-26.330.32155-e820626
