@@ -1,0 +1,27 @@
+{
+  "actions_feed_config": "feeds.conf",
+  "build_id": "linkeasefull-r4-arm64-20261220-01",
+  "job_config_sha256": "a224e9ff322e5a1329193842e95e26d6e36d4373092c2af0bf920262104daab3",
+  "packages": [
+    "luci-app-linkeasefull"
+  ],
+  "repositories": {
+    "actions": {
+      "branch": "main",
+      "commit": "ac8a60ee3e3677ea69fed01bcc44e8385812f9d4",
+      "origin": "git@github.com:linkease/openwrt-app-actions.git"
+    },
+    "nas": {
+      "branch": "master",
+      "commit": "f27dbe6f937200b95fc628b2d32d933558b5a02d",
+      "origin": "git@github.com:linkease/nas-packages.git"
+    },
+    "nas_luci": {
+      "branch": "release/linkeasefull-direct-r4-20261220",
+      "commit": "e5cd21b0f6bd2c639b31e9f812343ef9fb447d2b",
+      "origin": "git@github.com:linkease/nas-packages-luci.git"
+    }
+  },
+  "schema_version": 1,
+  "target": "arm64"
+}
