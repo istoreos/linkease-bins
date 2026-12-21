@@ -1,0 +1,265 @@
+Package: luci-app-agentflow
+Version: 1.0.2-r1
+Depends: luci-lib-linkeaseauth (>=1.2.1-r5), libc, agentflow, luci-compat, luci-lib-linkeaseauth, linkease-app-entry
+Section: luci
+Architecture: all
+Installed-Size: 5762
+Filename: luci-app-agentflow_1.0.2-r1_all.ipk
+Size: 6635
+SHA256sum: 8cca3249627f68fbee2df1c092dbaec15536fa9cd7636942b91ed929254055f5
+Description:  AgentFlow
+
+Package: luci-app-baidudrive
+Version: 1.0.1
+Depends: libc, baidudrive, luci-compat
+Section: luci
+Architecture: all
+Installed-Size: 2309
+Filename: luci-app-baidudrive_1.0.1_all.ipk
+Size: 3183
+SHA256sum: 04f68f98bffbbf0f6e0215920c365aaf8d69ddade3b369dfeb5112337d56a956
+Description:  baidudrive
+
+Package: luci-app-dockermanager
+Version: 0.1.2-r3
+Depends: luci-lib-linkeaseauth (>=1.2.1-r4), libc, dockermanager, luci-lib-linkeaseauth, linkease-app-entry
+Section: luci
+Architecture: all
+Installed-Size: 1723
+Filename: luci-app-dockermanager_0.1.2-r3_all.ipk
+Size: 2568
+SHA256sum: afe4a9aaf15dc6e90c0c2143e2cefb7f4da77bc5a8458d22776a6d64221d8e4b
+Description:  LuCI support for Docker Manager
+
+Package: luci-app-dsh
+Version: 1.0.0-r2
+Depends: libc, dsh, luci-compat, luci-lib-taskd, luci-lib-linkeaseauth, linkease-app-entry, lsblk, zoneinfo-asia
+Section: luci
+Architecture: all
+Installed-Size: 5080
+Filename: luci-app-dsh_1.0.0-r2_all.ipk
+Size: 5986
+SHA256sum: 305b23e055137be8c8f9280160d50e5f194999afb198630729202f2179bb1099
+Description:  LuCI support for DSH
+
+Package: luci-app-fastnet
+Version: 0.8.10-r1
+Depends: fastnet (>=0.8.10-1), libc, fastnet, luci-lib-linkeaseauth, linkease-app-entry
+Section: luci
+Architecture: all
+Installed-Size: 18233
+Filename: luci-app-fastnet_0.8.10-r1_all.ipk
+Size: 19201
+SHA256sum: e7bd8842f6f19eb55883fb8ef7a2eb17e683060b5cc838b188647caedd7003e3
+Description:  LuCI support for fastnet
+
+Package: luci-app-istoreenhance
+Version: 0.9.2-r1
+Depends: libc, istoreenhance, luci-lib-linkeaseauth, linkease-app-entry
+Section: luci
+Architecture: all
+Installed-Size: 3905
+Filename: luci-app-istoreenhance_0.9.2-r1_all.ipk
+Size: 4759
+SHA256sum: f5a05cd54ed0a40c870b241da8be4800040af511970cd699613062010b613f64
+Description:  LuCI support for KSpeeder
+
+Package: luci-app-istorerouter
+Version: 0.6.7
+Depends: luci-lib-taskd (>=1.0.15), libc, luci-app-quickstart, luci-app-store, luci-lib-taskd
+Section: luci
+Architecture: all
+Installed-Size: 908636
+Filename: luci-app-istorerouter_0.6.7_all.ipk
+Size: 903830
+SHA256sum: cf4968e57f2993fc10c3ee75da59adcb14bc1d326e3157e2069fdf2efde78139
+Description:  iStoreRouter
+
+Package: luci-app-kaiplus
+Version: 1.0.11-r8
+Depends: luci-lib-linkeaseauth (>=1.2.1-r5), mise-runtime (>=0.1.1-2), libc, kaiplus, luci-compat, luci-lib-taskd, luci-lib-linkeaseauth, linkease-app-entry, luci-app-mise, jsonfilter
+Section: luci
+Architecture: all
+Installed-Size: 9107
+Filename: luci-app-kaiplus_1.0.11-r8_all.ipk
+Size: 10089
+SHA256sum: 6b9de3829c1ace97069e99893d23399d9c45552c5880cc42e73722a4095a27cd
+Description:  KaiPlus
+
+Package: luci-app-linkease
+Version: 2.1.70-r4
+Depends: luci-lib-linkeasefile (>=2.1.70-r4), libc, linkease, luci-lib-linkeasefile
+Section: luci
+Architecture: all
+Installed-Size: 1731
+Filename: luci-app-linkease_2.1.70-r4_all.ipk
+Size: 2599
+SHA256sum: 5494efda5c64344c029868026500d7d0c0f72ca84f04313ef8b02cee5257f69b
+Description:  LuCI support for linkease
+
+Package: luci-app-linkeasefull
+Version: 1.0.0-r4
+Depends: libc, linkeasefull, luci-lib-linkeaseauth, luci-lib-linkeasefile
+Section: luci
+Architecture: all
+Installed-Size: 3382
+Filename: luci-app-linkeasefull_1.0.0-r4_all.ipk
+Size: 4265
+SHA256sum: b71e9bc8b1ada21a3e5ff0b1f788f4dad090079714143e2f53f5fea48e4dfd04
+Description:  LuCI support for linkeasefull
+
+Package: luci-app-linkeasefull-embed
+Version: 1.2.0-1
+Depends: libc, linkeasefull, luci-base, luci-theme-istorenas
+Section: luci
+Architecture: all
+Installed-Size: 4282
+Filename: luci-app-linkeasefull-embed_1.2.0-1_all.ipk
+Size: 5165
+SHA256sum: cee34287f289fb242f0012177a2da612e979e5a49f69fb38fd931ffa8dacb134
+Description:  Register OpenWrt LuCI as a LinkEaseFull desktop module and provide embedded-mode assets.
+
+Package: luci-app-mise
+Version: 0.1.1
+Depends: mise-runtime (>=0.1.1-1), libc, luci-base, luci-compat, mise-runtime
+Section: luci
+Architecture: all
+Installed-Size: 53157
+Filename: luci-app-mise_0.1.1_all.ipk
+Size: 54216
+SHA256sum: f5692963fa4ccdbbe5868766c48cac419bb745f46e1971c5a89dc56049a4fa47
+Description:  Persistent runtime environments
+
+Package: luci-app-quickstart
+Version: 0.12.10-r1
+Depends: libc, quickstart, luci-app-store
+Section: luci
+Architecture: all
+Installed-Size: 408108
+Filename: luci-app-quickstart_0.12.10-r1_all.ipk
+Size: 408973
+SHA256sum: 1c205c2e5e2c3378eca69184ab43d7c50714a618bccb72b634b4b8ca92c534d7
+Description:  LuCI support for quickstart 
+
+Package: luci-i18n-agentflow-zh-cn
+Version: git-26.330.32155-e820626
+Depends: libc, luci-app-agentflow
+Section: luci
+Architecture: all
+Installed-Size: 1297
+Filename: luci-i18n-agentflow-zh-cn_git-26.330.32155-e820626_all.ipk
+Size: 2165
+SHA256sum: 649f7230391d27d7050753cbd42291f5413d6abb7a02463c02a4519c246cb00f
+Description:  Translation for luci-app-agentflow - 简体中文 (Chinese Simplified)
+
+Package: luci-i18n-baidudrive-zh-cn
+Version: git-26.329.49777-ac98b94
+Depends: libc, luci-app-baidudrive
+Section: luci
+Architecture: all
+Installed-Size: 734
+Filename: luci-i18n-baidudrive-zh-cn_git-26.329.49777-ac98b94_all.ipk
+Size: 1591
+SHA256sum: 5355eded5a9c2aef4e09c5689eff8f2bf2e45f57fc0425eae216943d1ea6e152
+Description:  Translation for luci-app-baidudrive - 简体中文 (Chinese Simplified)
+
+Package: luci-i18n-dsh-zh-cn
+Version: git-26.330.32155-e820626
+Depends: libc, luci-app-dsh
+Section: luci
+Architecture: all
+Installed-Size: 2317
+Filename: luci-i18n-dsh-zh-cn_git-26.330.32155-e820626_all.ipk
+Size: 3184
+SHA256sum: 8a7a80f4ea51f5b83b219246355e7c8b55fe480a10e3e3d436bf9c844a9690b7
+Description:  Translation for luci-app-dsh - 简体中文 (Chinese Simplified)
+
+Package: luci-i18n-fastnet-zh-cn
+Version: git-26.329.49738-b45eb7c
+Depends: libc, luci-app-fastnet
+Section: luci
+Architecture: all
+Installed-Size: 653
+Filename: luci-i18n-fastnet-zh-cn_git-26.329.49738-b45eb7c_all.ipk
+Size: 1482
+SHA256sum: 374b3bc58b2724140de52b549c59952c08b143a5e0daa2b06e56ccb5e2628a3d
+Description:  Translation for luci-app-fastnet - 简体中文 (Chinese Simplified)
+
+Package: luci-i18n-istoreenhance-zh-cn
+Version: git-26.334.11181-4b5cec7
+Depends: libc, luci-app-istoreenhance
+Section: luci
+Architecture: all
+Installed-Size: 1657
+Filename: luci-i18n-istoreenhance-zh-cn_git-26.334.11181-4b5cec7_all.ipk
+Size: 2506
+SHA256sum: 9625395c37734848a6a22207abf282bb01299d58706426946e084c475d1d9d02
+Description:  Translation for luci-app-istoreenhance - 简体中文 (Chinese Simplified)
+
+Package: luci-i18n-kaiplus-zh-cn
+Version: git-26.334.53153-c1270be
+Depends: libc, luci-app-kaiplus
+Section: luci
+Architecture: all
+Installed-Size: 2076
+Filename: luci-i18n-kaiplus-zh-cn_git-26.334.53153-c1270be_all.ipk
+Size: 2899
+SHA256sum: 9785900c798e6cc70a4409420470ac374bf588350f70fac45de3771cdffd010d
+Description:  Translation for luci-app-kaiplus - 简体中文 (Chinese Simplified)
+
+Package: luci-i18n-linkeasefull-zh-cn
+Version: git-26.334.11181-4b5cec7
+Depends: libc, luci-app-linkeasefull
+Section: luci
+Architecture: all
+Installed-Size: 709
+Filename: luci-i18n-linkeasefull-zh-cn_git-26.334.11181-4b5cec7_all.ipk
+Size: 1545
+SHA256sum: b05ae02d178af39466db6fc69266a93c781eec9e2685d026e6ab810cb47b885a
+Description:  Translation for luci-app-linkeasefull - 简体中文 (Chinese Simplified)
+
+Package: luci-i18n-linkease-zh-cn
+Version: git-26.330.30643-aa7d738
+Depends: libc, luci-app-linkease
+Section: luci
+Architecture: all
+Installed-Size: 889
+Filename: luci-i18n-linkease-zh-cn_git-26.330.30643-aa7d738_all.ipk
+Size: 1737
+SHA256sum: 42222d2db96144865a67edb558a7b8e06fb60b003643e94caf19968aafb0239c
+Description:  Translation for luci-app-linkease - 简体中文 (Chinese Simplified)
+
+Package: luci-i18n-quickstart-zh-cn
+Version: git-26.247.42887-c3af221
+Depends: libc, luci-app-quickstart
+Section: luci
+Architecture: all
+Installed-Size: 499
+Filename: luci-i18n-quickstart-zh-cn_git-26.247.42887-c3af221_all.ipk
+Size: 1331
+SHA256sum: 3dc97e48ab9d9299f416e767cc02d0d16bc69321efd6d6990835063b173dc3b2
+Description:  Translation for luci-app-quickstart - 简体中文 (Chinese Simplified)
+
+Package: luci-lib-linkeaseauth
+Version: 1.2.1-r5
+Depends: libc
+Section: luci
+Architecture: all
+Installed-Size: 6514
+Filename: luci-lib-linkeaseauth_1.2.1-r5_all.ipk
+Size: 7412
+SHA256sum: f4b1b7c0372819c7fde7939fade18a37c6e24e8a3d6a00f7968ed40d2248f47e
+Description:  LuCI shared integration for LinkEase apps
+
+Package: luci-lib-linkeasefile
+Version: 2.1.70-r4
+Depends: libc, linkease-common-bin
+Section: luci
+Architecture: all
+Installed-Size: 1014279
+Replaces: luci-app-linkease (<< 2.1.70-r4)
+Filename: luci-lib-linkeasefile_2.1.70-r4_all.ipk
+Size: 1013861
+SHA256sum: 8b2a72ad80a1110da73b6915e2395c493432102dd5ab26a0247a2875cb67e9b6
+Description:  LuCI support for linkease file
+

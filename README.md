@@ -1,22 +1,37 @@
 # linkease-bins
 
-这里保存**每次新编译的变化包**和构建来源。白名单以相邻 `istore-repo/repo/linkease-bins/contract.json` 为准。完整软件源、签名私钥、SDK 和历史快照继续放在相邻的 `linkease-bins/` 数据目录；不要将它们加入 Git。
+本仓库是服务器六个 LinkEase 软件源目录的**文件镜像**。仓库中的 `repo/`、`repo-apk/` 路径与 `/home/openwrt-store/` 下的公开路径一一对应，保存完整的 IPK/APK、索引、签名和 `SHA256SUMS`。这里没有按版本划分的 `releases/` 目录。白名单仍由相邻 `istore-repo/repo/linkease-bins/contract.json` 管理。
 
-服务器检出路径：`/mnt/sata1-1/istoreos-build/linkease-bins-git`。数据目录：`/mnt/sata1-1/istoreos-build/linkease-bins`。本仓库的 `releases/<ID>/` 只放本次变化的 IPK/APK、两个平台的 `source.lock.json` 和 `release.json`，不重复提交 140 个包组成的完整快照。
+| Git 目录 | 服务器公开目录 |
+| --- | --- |
+| `repo/x86_64/linkease-bin/` | `/home/openwrt-store/repo/x86_64/linkease-bin/` |
+| `repo/aarch64_cortex-a53/linkease-bin/` | `/home/openwrt-store/repo/aarch64_cortex-a53/linkease-bin/` |
+| `repo/all/linkease-noarch/` | `/home/openwrt-store/repo/all/linkease-noarch/` |
+| `repo-apk/x86_64/linkease-bin/` | `/home/openwrt-store/repo-apk/x86_64/linkease-bin/` |
+| `repo-apk/aarch64_generic/linkease-bin/` | `/home/openwrt-store/repo-apk/aarch64_generic/linkease-bin/` |
+| `repo-apk/all/linkease-noarch/` | `/home/openwrt-store/repo-apk/all/linkease-noarch/` |
 
-## 新版本的人工流程
+## 人工同步
 
-1. 在 `openwrt-sdk-builder` 编译两种格式并确认构建成功、产物 SHA-256 与来源锁。将需要发布的包复制到 `releases/<ID>/ipk/<架构>/`、`releases/<ID>/apk/<架构>/`；保存构建机的 `source.lock.json`，填写 `release.json` 中的前一版本、白名单哈希、包名、版本、大小和哈希。
-2. 在本仓库服务器检出目录运行 `python3 scripts/release.py check <ID>`。它核对文件、构建锁、白名单及包内元数据。随后运行 `python3 scripts/release.py stage <ID>`，将包按不可变 ID 放入相邻数据目录的 `staging/`。重复运行 `stage` 仅接受逐字节相同的文件。
-3. 人工审查并提交、推送本仓库的 `main`。在服务器上确认工作区干净且 `main` 与 `origin/main` 相同，再运行 `python3 scripts/release.py publish <ID>`。此命令确认六个公开直达源仍指向 `previous_release_id`，调用现有发布器生成六份完整索引并签名、上传、切换软链接，最后核对公开地址。已激活的同一版本只做验证。
-4. 按 `istore-repo/repo/linkease-bins/README.md` 将同一快照镜像到旧 `nas/nas_luci`，通过 PR 合入并等待原有 `ci.yml` 成功。之后运行 `python3 scripts/release.py verify <ID> --legacy`，确认新旧源的版本与文件哈希一致。旧客户端兼容仍依赖这一步。
+在 `192.168.9.54:2222` 的 `/mnt/sata1-1/istoreos-build/linkease-bins-git` 中：
 
-已有的 `linkeasefull-r4-20261220-01` 是首份记录：它已在公开源发布。本仓库提交它用于固定构建来源和包哈希；运行 `check` 或 `verify` 即可，不需要重新发布。
+```bash
+python3 scripts/sync.py check
+git add -A
+git diff --cached --stat
+git diff --cached --check
+git commit -m 'Update LinkEase feeds'
+git push -u origin main
+python3 scripts/sync.py sync --dry-run
+python3 scripts/sync.py sync
+```
 
-## 回滚与保留
+首次导入的文件已经与当前公开源一致。提交并推送首次目录镜像后，无需为相同内容执行实际 `sync`；从下一次文件变更开始按以上流程同步。
 
-发布器当前保留了 `initial-20261220` 和 `linkeasefull-r4-20261220-01` 两个不可变公开版本。直达源可在数据目录使用 `python3 bin/publish.py activate --release-id <已验证的旧版本>` 切换；旧源还需要通过 `istore-repo` 的回退 PR 和 CI 恢复。已安装更高版本的客户端需要更高版本的修复包才能自动升级，切换索引不会自动降级设备。
+`check` 校验六个目录的文件清单、SHA-256、IPK/APK 索引和签名，以及 `istore-repo` 中的白名单。实际 `sync` 要求干净的 `main` 与 `origin/main` 相同。脚本只对六个固定的目标目录运行 `rsync --delete`，先同步到以 Git 提交哈希命名的服务器版本目录，核对后切换六个公开软链接。旧版本目录不被本脚本删除。公开目录的内容与 Git 对应目录一致；服务器上其他目录不在删除范围内。
 
-Git 提交和版本 tag 可以长期保留。服务器上的完整快照至少保留 30 天，并始终保留当前版和上一已验证版。当前没有自动删除脚本，清理前必须核对六个公开软链接及回滚记录。
+编译新包后，先用现有 `linkease-bins/bin/publish.py prepare` 生成完整且已签名的软件源，再将其六个 feed 目录覆盖到本仓库相应路径，执行 `check`。只改包文件而不更新签名索引会被拒绝。其他软件包仍按 `istore-repo` Actions 发布；旧客户端使用的 `nas/nas_luci` 镜像仍按 `istore-repo` 的 PR 和 CI 流程更新。
 
-当前最大白名单包约 49.5 MB。若后续单文件超过 GitHub 普通 Git 的限制，先配置 Git LFS；服务器当前没有安装 Git LFS。不要将 `.keys/`、`.tools/`、`staging/`、`snapshots/` 或 `legacy-mirror/` 放进本仓库。
+如果服务器文件误删，可从 Git 恢复并运行 `sync`。若要回滚到旧内容，在 `main` 上创建一个恢复旧文件的提交、推送，然后运行 `sync`；已安装更高版本的设备不会因索引回滚自动降级。
+
+服务器的完整版本目录建议至少保留 30 天，并保留当前和上一可用版本；本脚本不自动清理。签名私钥、SDK、构建缓存和暂存目录都不进入本仓库。

@@ -1,0 +1,260 @@
+Package: agentflow
+Version: 0.3.5-9
+Depends: luci-lib-linkeaseauth (>=1.2.1-r5), libc, git, git-http, linkease-app-entry
+Section: net
+Architecture: x86_64
+Installed-Size: 18748792
+Filename: agentflow_0.3.5-9_x86_64.ipk
+Size: 18724594
+SHA256sum: f8c006187b185221e56c8cd118bf010a74dfcf073d52956b0a0351e11136285f
+Description:  AgentFlow provides a Web UI for orchestrating coding agents and workflows.
+
+Package: baidudrive
+Version: 1.0.3
+Depends: libc, curl, baidusdk
+Section: net
+Architecture: x86_64
+Installed-Size: 6088600
+Filename: baidudrive_1.0.3_x86_64.ipk
+Size: 6090357
+SHA256sum: b2b67292639f726d1e1f2df9e0275234b76345aabd67d9e3c4eddbd26a2046ca
+Description:  BaiduDrive provides a Baidu Netdisk Web UI for iStoreOS.
+
+Package: dockermanager
+Version: 0.1.2-4
+Depends: libc, docker, dockerd, ca-bundle, linkease-app-entry
+Section: net
+Architecture: x86_64
+Installed-Size: 5075400
+Filename: dockermanager_0.1.2-4_x86_64.ipk
+Size: 5061440
+SHA256sum: 6733dba731917b8dc3bd10a11e0891463764d43718c687a0e797c3c7389a841b
+Description:  Docker Manager provides a LinkEase Desktop web module and HTTP API for Docker management.
+
+Package: dsh
+Version: 0.2.1-3
+Depends: libc, docker, dockerd, ca-bundle, linkease-app-entry
+Section: utils
+Architecture: x86_64
+Installed-Size: 8067
+Filename: dsh_0.2.1-3_x86_64.ipk
+Size: 9272
+SHA256sum: f7fefdc760085562fc7e9ee67078b25db18fd02f0b2a9132cba646f14f08d474
+Description:  Runs a pinned DeepSeek Harness container on a dedicated authenticated Web
+ port. DSH data and workspaces remain on persistent storage.
+
+Package: fastnet
+Version: 0.8.10-3
+Depends: libc, linkease-app-entry
+Section: net
+Architecture: x86_64
+Installed-Size: 4714931
+Filename: fastnet_0.8.10-3_x86_64.ipk
+Size: 4716854
+SHA256sum: 36e98c9d8f4c10642b9a3f1f2ec4a0bccd60d546932f503adfcff61c38f2c531
+Description:  FastNet provides network testing tools and a Web UI.
+
+Package: istoreenhance
+Version: 0.9.2-8664-1
+Depends: libc, linkease-app-entry, ks-cli
+Section: net
+Architecture: all
+Installed-Size: 4857649
+Filename: istoreenhance_0.9.2-8664-1_all.ipk
+Size: 4852534
+SHA256sum: 18ebd6888931c45422fe8096aa91e438aac6badc3c88b55e33d143f4ebf0eb63
+Description:  Fix some net issues for istore
+
+Package: kai
+Version: 0.0.30-2
+Depends: opencode (>=2.4.1-5), kai-agent (>=0.0.30-2), libc, opencode, kai-runtime-tools, kai-agent, luci-lib-linkeaseauth, ca-bundle, curl, jq
+Section: net
+Architecture: x86_64
+Installed-Size: 2932544
+Filename: kai_0.0.30-2_x86_64.ipk
+Size: 2934185
+SHA256sum: cca4392844189c89f787bf1f6c4b318fd9f4c57e6e769879826a2df9c161de51
+Description:  KAI provides the gateway and embedded Web UI using the official OpenCode runtime.
+
+Package: kai-agent
+Version: 0.0.30-2
+Depends: libc
+Section: net
+Architecture: x86_64
+Installed-Size: 5091
+Filename: kai-agent_0.0.30-2_x86_64.ipk
+Size: 5831
+SHA256sum: 2a1b155390e8b7b4aab6eb7271a0ae742c37cdf75194d04da629dd07a0efbde0
+Description:  Versioned local OpenCode instructions and profile for KAI on iStoreOS.
+
+Package: kaiplus
+Version: 1.0.27-1
+Depends: changeguard (>=0.3.6-1), luci-lib-linkeaseauth (>=1.2.1-r5), libc, linkease-app-entry, changeguard
+Section: net
+Architecture: x86_64
+Installed-Size: 18716454
+Filename: kaiplus_1.0.27-1_x86_64.ipk
+Size: 18681850
+SHA256sum: 2761975f36bc7fef5646d1406ff00658c844071667de65a99569dbefa07956d5
+Description:  KaiPlus is a single-process AI workspace and session service.
+
+Package: kaiplus-sandbox
+Version: 1.0.27-1
+Depends: libc, kaiplus, bubblewrap
+Section: net
+Architecture: x86_64
+Installed-Size: 495
+Filename: kaiplus-sandbox_1.0.27-1_x86_64.ipk
+Size: 1325
+SHA256sum: 03498791465daaf1fb49b8034e749dc36b2eb9282d94d0989d7dc2fa81e3d2d6
+Description:  Optional backend for explicitly configured sandbox.bash="enforce".
+ KAIPlus native device management does not require bubblewrap.
+ Installation never rewrites the user's execution or approval preferences.
+
+Package: kai-runtime-tools
+Version: 0.0.30-1
+Depends: libc
+Section: net
+Architecture: x86_64
+Installed-Size: 2160436
+Filename: kai-runtime-tools_0.0.30-1_x86_64.ipk
+Size: 2144482
+SHA256sum: 9aa66e165a4da1449bf88d59ccf7407eefb3c59bc54edea5c86de20ba2d44865
+Description:  Installs the pinned offline ripgrep binary required by KAI skills.
+
+Package: ks-cli
+Version: 0.9.2-1
+Depends: libc
+Section: net
+Architecture: x86_64
+Installed-Size: 4815333
+Filename: ks-cli_0.9.2-1_x86_64.ipk
+Size: 4807509
+SHA256sum: ad1a7593949394589b18cd7f97ee017592f069514580988b06665e7bdc42f722
+Description:  Command-line client for KSpeeder downloads, diagnostics and service control.
+
+Package: linkease
+Version: 1.7.7-8664-3
+Depends: linkease-common-bin (>=1.7.6~0), libc, linkease-common-bin
+Section: net
+Architecture: all
+Installed-Size: 14690263
+Filename: linkease_1.7.7-8664-3_all.ipk
+Size: 14693160
+SHA256sum: dc38ed898947a1252fe5c3b448018e136c08fe0f1950059f5749e11a8fa5cb99
+Description:  LinkEase is a file cloud
+
+Package: linkease-app-entry
+Version: 3.0.25-1
+Depends: libc, ca-bundle, luci-lib-linkeaseauth
+Section: net
+Architecture: all
+Installed-Size: 3758691
+Filename: linkease-app-entry_3.0.25-1_all.ipk
+Size: 3752867
+SHA256sum: 293cfea74a104d3626df89540bc6b6abd69e91821dce713532801877a51ceeaa
+Description:  Owns the shared /apps listener, launches LinkEaseFull directly when healthy,
+ and runs the manifest-driven fallback gateway only when LinkEaseFull is not available.
+
+Package: linkease-common-bin
+Version: 1.7.6-8664-1
+Depends: libc
+Section: net
+Architecture: all
+Installed-Size: 2901909
+Replaces: linkease (<< 1.7.6~)
+Filename: linkease-common-bin_1.7.6-8664-1_all.ipk
+Size: 2900302
+SHA256sum: 1603b8dc2f8d1a1a4e2edb71a1b26dfaa1839d314ba2e254ae08e6ac0cd3ca0e
+Description:  Common LinkEase binary tools shared by LinkEase editions.
+
+Package: linkeasefull
+Version: 3.0.33-8664-1
+Depends: linkease-common-bin (>=1.7.6~0), libc, linkease-app-entry, linkeasefull-web, linkease-common-bin, ca-bundle, cifsmount, kmod-fs-cifs
+Section: net
+Architecture: all
+Installed-Size: 49701642
+Filename: linkeasefull_3.0.33-8664-1_all.ipk
+Size: 49457882
+SHA256sum: d71914ca15bdc21604de744451251460d3258d47c87b1959dc19cada85ee73f2
+Description:  LinkEase Full provides the local web desktop entry for LinkEase and reuses the shared LinkEase file entry.
+
+Package: linkeasefull-web
+Version: 0.1.42-1
+Depends: libc
+Section: net
+Architecture: all
+Installed-Size: 1681078
+Filename: linkeasefull-web_0.1.42-1_all.ipk
+Size: 1678356
+SHA256sum: 401849cf91db14a0b7def95204516797f33ffd0c798ad11f192c52958df345d7
+Description:  Architecture-independent offline desktop and independent LinkEase NAS UI.
+
+Package: linkease-runtime-transition
+Version: 1.7.6-1
+Depends: linkease (>=1.7.6~0), luci-lib-linkeasefile (>=2.1.70-r4), libc, linkease, luci-lib-linkeasefile
+Section: net
+Architecture: all
+Installed-Size: 205
+Filename: linkease-runtime-transition_1.7.6-1_all.ipk
+Size: 1001
+SHA256sum: 4b5443994f281a5be8c62c16a5548ceb441dedee4a45f81cb54239b1bb1e1ac3
+Description:  Forces legacy LinkEase installations onto the split-safe runtime and LuCI
+ ownership generation without exposing version expressions to app-meta hooks.
+
+Package: linkmount
+Version: 1.0.3-8664-3
+Depends: libc
+Section: net
+Architecture: all
+Installed-Size: 11073936
+Filename: linkmount_1.0.3-8664-3_all.ipk
+Size: 10992884
+SHA256sum: 5e9c26b40abb101293b759dc12138f4051e6ee296c4f0c98775d1d7ea20ea68e
+Description:  LinkMount is used by LinkEase
+
+Package: linkspace
+Version: 0.3.3-4
+Depends: libc
+Section: admin
+Architecture: x86_64
+Installed-Size: 6339624
+Filename: linkspace_0.3.3-4_x86_64.ipk
+Size: 6329936
+SHA256sum: 1a2033ef05fcab3bdc8b0667b3d5cd067831913a2b15fa9467c943c83e486894
+Description:  Linkspace backup engine
+
+Package: mise
+Version: 2026.8.14-29
+Depends: libc
+Section: utils
+Architecture: x86_64
+Installed-Size: 30869055
+Filename: mise_2026.8.14-29_x86_64.ipk
+Size: 30688968
+SHA256sum: 871003df9f42d260bd647a7a0429c5a5b17014c2db71d0eabaaedffade925952
+Description:  mise manages development tool versions, environment variables, and tasks.
+
+Package: mise-runtime
+Version: 0.1.1-4
+Depends: mise (>=2026.8.14-28), libc, mise, lua, libuci-lua, luci-lib-jsonc, luci-lib-nixio, curl, ca-bundle, tar, xz-utils, zstd, ks-cli, coreutils-stat, libstdcpp6, block-mount
+License: GPL-3.0-only
+Section: utils
+Architecture: x86_64
+Installed-Size: 77251
+Filename: mise-runtime_0.1.1-4_x86_64.ipk
+Size: 78104
+SHA256sum: 878671d9cbb1009ecbfd975dc47cd255fd1065d8e1437b2b606de8fdab6bdc44
+Description:  Persistent iStoreOS language runtimes
+
+Package: quickstart
+Version: 0.13.0-1
+Depends: libc, shadow-utils, shadow-useradd, mount-utils, block-mount, lsblk, e2fsprogs, parted, smartmontools, smartd, smartmontools-drivedb, mdadm, ip-full, ubus, uci, bash
+Section: net
+Architecture: x86_64
+Installed-Size: 5029629
+Filename: quickstart_0.13.0-1_x86_64.ipk
+Size: 5021342
+SHA256sum: 56ebfe2f96397fa70966678dc3c468f8089e0beee6010ff63a9c9ba03318de55
+Description:  Quickstart is a dashboard & user guide
+
