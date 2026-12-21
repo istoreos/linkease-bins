@@ -32,14 +32,14 @@ SHA256sum: afe4a9aaf15dc6e90c0c2143e2cefb7f4da77bc5a8458d22776a6d64221d8e4b
 Description:  LuCI support for Docker Manager
 
 Package: luci-app-dsh
-Version: 1.0.0-r2
+Version: 1.1.0
 Depends: libc, dsh, luci-compat, luci-lib-taskd, luci-lib-linkeaseauth, linkease-app-entry, lsblk, zoneinfo-asia
 Section: luci
 Architecture: all
-Installed-Size: 5080
-Filename: luci-app-dsh_1.0.0-r2_all.ipk
-Size: 5986
-SHA256sum: 305b23e055137be8c8f9280160d50e5f194999afb198630729202f2179bb1099
+Installed-Size: 6074
+Filename: luci-app-dsh_1.1.0_all.ipk
+Size: 6966
+SHA256sum: 657553e83a4ea8c56d7415c0891442d2971a0bb5e0ed3da862f94f043e7a347a
 Description:  LuCI support for DSH
 
 Package: luci-app-fastnet
@@ -87,14 +87,14 @@ SHA256sum: cf4968e57f2993fc10c3ee75da59adcb14bc1d326e3157e2069fdf2efde78139
 Description:  iStoreRouter
 
 Package: luci-app-kaiplus
-Version: 1.0.11-r8
-Depends: luci-lib-linkeaseauth (>=1.2.1-r5), mise-runtime (>=0.1.1-2), libc, kaiplus, luci-compat, luci-lib-taskd, luci-lib-linkeaseauth, linkease-app-entry, luci-app-mise, jsonfilter
+Version: 1.0.11-r9
+Depends: luci-lib-linkeaseauth (>=1.2.1-r6), mise-runtime (>=0.1.1-2), linkease-app-entry (>=3.0.25-2), libc, kaiplus, luci-compat, luci-lib-taskd, luci-lib-linkeaseauth, linkease-app-entry, luci-app-mise, jsonfilter
 Section: luci
 Architecture: all
-Installed-Size: 9107
-Filename: luci-app-kaiplus_1.0.11-r8_all.ipk
-Size: 10089
-SHA256sum: 6b9de3829c1ace97069e99893d23399d9c45552c5880cc42e73722a4095a27cd
+Installed-Size: 9069
+Filename: luci-app-kaiplus_1.0.11-r9_all.ipk
+Size: 10045
+SHA256sum: 5a5ef0e6f25093c93abe4c09030f3e705cfdcbbba45f4f784e8e4140dc1328b1
 Description:  KaiPlus
 
 Package: luci-app-linkease
@@ -151,6 +151,17 @@ Filename: luci-app-openclawmgr_0.1.13_all.ipk
 Size: 75953
 SHA256sum: b719bbb0e8a8bd99753d6e3ae5e178072a18da34fe827e46d88ff8c9c5785b5d
 Description:  LuCI support for OpenClaw Launcher
+
+Package: luci-app-opencode
+Version: 0.1.0-r4
+Depends: mise-runtime (>=0.1.1-2), luci-lib-linkeaseauth (>=1.2.1-r5), libc, opencode, luci-app-mise, luci-compat, luci-lib-taskd, luci-lib-linkeaseauth, linkease-app-entry
+Section: luci
+Architecture: all
+Installed-Size: 6370
+Filename: luci-app-opencode_0.1.0-r4_all.ipk
+Size: 7332
+SHA256sum: b32d27e7a3f328e5202eb9b72ea6831c712bfef40120f736ec043f1600c28138
+Description:  LuCI support for OpenCode
 
 Package: luci-app-quickstart
 Version: 0.12.10-r1
@@ -274,14 +285,14 @@ SHA256sum: 3dc97e48ab9d9299f416e767cc02d0d16bc69321efd6d6990835063b173dc3b2
 Description:  Translation for luci-app-quickstart - 简体中文 (Chinese Simplified)
 
 Package: luci-lib-linkeaseauth
-Version: 1.2.1-r5
+Version: 1.2.1-r6
 Depends: libc
 Section: luci
 Architecture: all
-Installed-Size: 6514
-Filename: luci-lib-linkeaseauth_1.2.1-r5_all.ipk
-Size: 7412
-SHA256sum: f4b1b7c0372819c7fde7939fade18a37c6e24e8a3d6a00f7968ed40d2248f47e
+Installed-Size: 6883
+Filename: luci-lib-linkeaseauth_1.2.1-r6_all.ipk
+Size: 7784
+SHA256sum: bf5de80698a1a0229d9b6866b34ebde54a06b3b3a130d39c9d17d1321f7675a1
 Description:  LuCI shared integration for LinkEase apps
 
 Package: luci-lib-linkeasefile

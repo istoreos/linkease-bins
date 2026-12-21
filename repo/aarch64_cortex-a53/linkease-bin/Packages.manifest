@@ -101,19 +101,19 @@ SHA256sum: 07ab883513be908329d12525951a797a2cf4d9260a7a1cc2594de1ea3d7a06d1
 Description:  Docker Manager provides a LinkEase Desktop web module and HTTP API for Docker management.
 
 Package: dsh
-Version: 0.2.1-3
-Depends: libc, docker, dockerd, ca-bundle, linkease-app-entry
-Source: /home/runner/work/openwrt-app-actions/openwrt-app-actions/apps/applications/dsh
+Version: 0.2.1-6
+Depends: libc, ca-bundle, linkease-app-entry, lua, luci-lib-jsonc, luci-lib-nixio, curl, tar, jsonfilter, flock, coreutils-timeout, coreutils-stat
+Source: feeds/apps_root/applications/dsh
 SourceName: dsh
 Section: utils
-SourceDateEpoch: 1795683355
+SourceDateEpoch: 1797869650
 Architecture: aarch64_cortex-a53
-Installed-Size: 8067
-Filename: dsh_0.2.1-3_aarch64_cortex-a53.ipk
-Size: 9285
-SHA256sum: 48e8be083fe7fad6799e2b2d414ba64b2970f32b676c07d9abc8c5f9b370eefa
-Description:  Runs a pinned DeepSeek Harness container on a dedicated authenticated Web
- port. DSH data and workspaces remain on persistent storage.
+Installed-Size: 113894
+Filename: dsh_0.2.1-6_aarch64_cortex-a53.ipk
+Size: 115405
+SHA256sum: 08a205bc5365bbaea089c9330779a206b02b737210abed60146f61f032406014
+Description:  Runs pinned Standard Native or existing Docker profiles on an authenticated
+ Web port. Data, workspaces and shared runtime remain on persistent storage.
 
 Package: fastnet
 Version: 0.8.10-3
@@ -172,17 +172,17 @@ SHA256sum: 8df18fd64161e9bcad78c2287305b10ba09dfecf04571484361ab32aac7460f5
 Description:  Versioned local OpenCode instructions and profile for KAI on iStoreOS.
 
 Package: kaiplus
-Version: 1.0.27-1
-Depends: changeguard (>=0.3.6-1), luci-lib-linkeaseauth (>=1.2.1-r5), libc, linkease-app-entry, changeguard
-Source: /home/runner/work/openwrt-app-actions/openwrt-app-actions/apps/applications/kaiplus
+Version: 1.0.27-2
+Depends: changeguard (>=0.3.6-1), luci-lib-linkeaseauth (>=1.2.1-r6), linkease-app-entry (>=3.0.25-2), libc, linkease-app-entry, changeguard
+Source: feeds/apps_root/applications/kaiplus
 SourceName: kaiplus
 Section: net
-SourceDateEpoch: 1796049953
+SourceDateEpoch: 1797869650
 Architecture: aarch64_cortex-a53
-Installed-Size: 17328050
-Filename: kaiplus_1.0.27-1_aarch64_cortex-a53.ipk
-Size: 17287492
-SHA256sum: e5bfe98f34991a0644e7e4fa340a2ee0dd1fce5b9904f14eb8dae1a2f773a10a
+Installed-Size: 17328949
+Filename: kaiplus_1.0.27-2_aarch64_cortex-a53.ipk
+Size: 17288830
+SHA256sum: c8686b7e7870032f08a9708148d5c390ead9c405948dc38191a34095da7001f5
 Description:  KaiPlus is a single-process AI workspace and session service.
 
 Package: kaiplus-sandbox
@@ -274,17 +274,17 @@ SHA256sum: ea342fa5fb037b31e5bf7dd4150f6d50cd7aa05487e1657ac047b6945cdafc13
 Description:  LinkEase is a file cloud
 
 Package: linkease-app-entry
-Version: 3.0.25-1
+Version: 3.0.25-2
 Depends: libc, ca-bundle, luci-lib-linkeaseauth
 Source: feeds/nas/network/services/linkease-app-entry
 SourceName: linkease-app-entry
 Section: net
-SourceDateEpoch: 1796882303
+SourceDateEpoch: 1797517810
 Architecture: all
-Installed-Size: 3396432
-Filename: linkease-app-entry_3.0.25-1_all.ipk
-Size: 3388669
-SHA256sum: 1e18bd106a1864af0356cfcad8746e622410c7b32145720610767ccca0d8e9a6
+Installed-Size: 3396533
+Filename: linkease-app-entry_3.0.25-2_all.ipk
+Size: 3388760
+SHA256sum: 8888341fbc53f9ec54f27d479e3215450c0ae253d1f717906d43b144a3ee5e05
 Description:  Owns the shared /apps listener, launches LinkEaseFull directly when healthy,
  and runs the manifest-driven fallback gateway only when LinkEaseFull is not available.
 

@@ -78,16 +78,16 @@ SHA256sum: 6733dba731917b8dc3bd10a11e0891463764d43718c687a0e797c3c7389a841b
 Description:  Docker Manager provides a LinkEase Desktop web module and HTTP API for Docker management.
 
 Package: dsh
-Version: 0.2.1-3
-Depends: libc, docker, dockerd, ca-bundle, linkease-app-entry
+Version: 0.2.1-6
+Depends: libc, ca-bundle, linkease-app-entry, lua, luci-lib-jsonc, luci-lib-nixio, curl, tar, jsonfilter, flock, coreutils-timeout, coreutils-stat
 Section: utils
 Architecture: x86_64
-Installed-Size: 8067
-Filename: dsh_0.2.1-3_x86_64.ipk
-Size: 9272
-SHA256sum: f7fefdc760085562fc7e9ee67078b25db18fd02f0b2a9132cba646f14f08d474
-Description:  Runs a pinned DeepSeek Harness container on a dedicated authenticated Web
- port. DSH data and workspaces remain on persistent storage.
+Installed-Size: 113894
+Filename: dsh_0.2.1-6_x86_64.ipk
+Size: 115397
+SHA256sum: 44b2a20332661a73b2e79f71b277c897f3f9ef1cb30fb2eb07dd327b52b82c99
+Description:  Runs pinned Standard Native or existing Docker profiles on an authenticated
+ Web port. Data, workspaces and shared runtime remain on persistent storage.
 
 Package: fastnet
 Version: 0.8.10-3
@@ -134,14 +134,14 @@ SHA256sum: 2a1b155390e8b7b4aab6eb7271a0ae742c37cdf75194d04da629dd07a0efbde0
 Description:  Versioned local OpenCode instructions and profile for KAI on iStoreOS.
 
 Package: kaiplus
-Version: 1.0.27-1
-Depends: changeguard (>=0.3.6-1), luci-lib-linkeaseauth (>=1.2.1-r5), libc, linkease-app-entry, changeguard
+Version: 1.0.27-2
+Depends: changeguard (>=0.3.6-1), luci-lib-linkeaseauth (>=1.2.1-r6), linkease-app-entry (>=3.0.25-2), libc, linkease-app-entry, changeguard
 Section: net
 Architecture: x86_64
-Installed-Size: 18716454
-Filename: kaiplus_1.0.27-1_x86_64.ipk
-Size: 18681850
-SHA256sum: 2761975f36bc7fef5646d1406ff00658c844071667de65a99569dbefa07956d5
+Installed-Size: 18717415
+Filename: kaiplus_1.0.27-2_x86_64.ipk
+Size: 18683874
+SHA256sum: 203d443f4e686c3cac7fd31a5d7e59effe48eccd759a7a7c0b34327560b010f9
 Description:  KaiPlus is a single-process AI workspace and session service.
 
 Package: kaiplus-sandbox
@@ -214,14 +214,14 @@ SHA256sum: dc38ed898947a1252fe5c3b448018e136c08fe0f1950059f5749e11a8fa5cb99
 Description:  LinkEase is a file cloud
 
 Package: linkease-app-entry
-Version: 3.0.25-1
+Version: 3.0.25-2
 Depends: libc, ca-bundle, luci-lib-linkeaseauth
 Section: net
 Architecture: all
-Installed-Size: 3758691
-Filename: linkease-app-entry_3.0.25-1_all.ipk
-Size: 3752867
-SHA256sum: 293cfea74a104d3626df89540bc6b6abd69e91821dce713532801877a51ceeaa
+Installed-Size: 3758817
+Filename: linkease-app-entry_3.0.25-2_all.ipk
+Size: 3752441
+SHA256sum: 0d9e70921077149d52898952a1166fbfe42afdf6b997bf785b4aa669b520bc90
 Description:  Owns the shared /apps listener, launches LinkEaseFull directly when healthy,
  and runs the manifest-driven fallback gateway only when LinkEaseFull is not available.
 
