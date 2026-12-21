@@ -68,13 +68,56 @@
     "linkmount": {
       "arch": ["linkmount"],
       "noarch": []
+    },
+    "kai_session": {
+      "arch": ["kai_session"],
+      "noarch": []
+    },
+    "baidusdk": {
+      "arch": ["baidusdk"],
+      "noarch": []
+    },
+    "changeguard": {
+      "arch": ["changeguard"],
+      "noarch": []
+    },
+    "sunpanel": {
+      "arch": ["sunpanel"],
+      "noarch": ["luci-app-sunpanel"]
+    },
+    "openclawmgr": {
+      "arch": [],
+      "noarch": ["luci-app-openclawmgr"]
+    },
+    "hermes": {
+      "arch": [],
+      "noarch": ["luci-app-hermes"]
+    },
+    "claude-code": {
+      "arch": ["claude-code"],
+      "noarch": []
+    },
+    "codex": {
+      "arch": ["codex"],
+      "noarch": []
+    },
+    "kimi": {
+      "arch": ["kimi"],
+      "noarch": []
+    },
+    "opencode": {
+      "arch": ["opencode"],
+      "noarch": []
+    },
+    "vmease": {
+      "arch": ["vmease"],
+      "noarch": []
     }
   },
   "source_exceptions": {
     "bubblewrap": "Third-party dependency; remains in the Actions feed."
   },
   "legacy_only": {
-    "kai_session": "Published in the old feed, absent from the selected app source tree; retain for old installations.",
     "luci-app-kai": "Published in the old feed, absent from the selected app source tree; retain for old installations."
   },
   "metadata_feed": "app-meta packages stay in all/meta"
