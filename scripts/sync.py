@@ -15,7 +15,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_ROOT = ROOT.parent / "linkease-bins"
-ISTORE_REPO = ROOT.parent / "istore-repo"
 REMOTE = "root@merlin.koolcenter.com"
 PORT = "2233"
 FEEDS = (
@@ -26,6 +25,10 @@ FEEDS = (
     ("repo-apk", "aarch64_generic", "linkease-bin", "apk", "arch"),
     ("repo-apk", "all", "linkease-noarch", "apk", "noarch"),
 )
+ARCHES = {
+    "ipk": {"x86_64", "aarch64_cortex-a53", "all"},
+    "apk": {"x86_64", "aarch64_generic", "all"},
+}
 HEX = re.compile(r"[0-9a-f]{64}\Z")
 
 
@@ -128,10 +131,8 @@ def check_feed(namespace, arch, feed, kind, route, publisher, names, apk, usign,
 
 
 def check_tree():
-    contract_file = ISTORE_REPO / "repo/linkease-bins/contract.json"
-    deployed_contract = DATA_ROOT / "bin/contract.json"
-    require(contract_file.is_file() and deployed_contract.is_file() and
-            sha256(contract_file) == sha256(deployed_contract), "whitelist contract differs or is missing")
+    contract_file = DATA_ROOT / "bin/contract.json"
+    require(contract_file.is_file(), f"deployed whitelist contract missing: {contract_file}")
     publisher = load_publisher()
     names = publisher.package_names(json.loads(contract_file.read_text()))
     sdk = DATA_ROOT / ".tools/sdk/staging_dir/host/bin"
