@@ -11,7 +11,7 @@
 | `repo-apk/aarch64_generic/linkease-bin/` | `/home/openwrt-store/repo-apk/aarch64_generic/linkease-bin/` |
 | `repo-apk/all/linkease-noarch/` | `/home/openwrt-store/repo-apk/all/linkease-noarch/` |
 
-当前白名单覆盖 28 个插件类别、62 个包名；`dsh-native`、`dsh-docker`、`quickstart-netpolicy` 尚未发布，不是同步遗漏。调整白名单时，先修改并提交本仓库的 `contract.json`，再将同一文件部署到相邻的 `linkease-bins/bin/contract.json`，然后编译新包。
+当前白名单覆盖 28 个插件类别、63 个包名；`dsh-native`、`dsh-docker`、`quickstart-netpolicy` 尚未发布，不是同步遗漏。调整白名单时，先修改并提交本仓库的 `contract.json`，再将同一文件部署到相邻的 `linkease-bins/bin/contract.json`，然后编译新包。
 
 ## 人工同步
 

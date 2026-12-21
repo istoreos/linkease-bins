@@ -107,7 +107,7 @@
     },
     "opencode": {
       "arch": ["opencode"],
-      "noarch": []
+      "noarch": ["luci-app-opencode"]
     },
     "vmease": {
       "arch": ["vmease"],
