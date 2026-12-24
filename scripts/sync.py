@@ -78,7 +78,8 @@ def read_ipk_index(path):
     return records
 
 
-def check_feed(namespace, arch, feed, kind, route, publisher, names, apk, usign, keys):
+def check_feed(namespace, arch, feed, kind, route, publisher, names, apk, usign, keys,
+               check_apk_signatures=True):
     directory = feed_path(namespace, arch, feed)
     require(directory.is_dir() and not directory.is_symlink(), f"missing or linked feed: {directory}")
     children = list(directory.iterdir())
@@ -105,6 +106,9 @@ def check_feed(namespace, arch, feed, kind, route, publisher, names, apk, usign,
 
     metadata = {}
     for package in packages:
+        if kind == "apk" and check_apk_signatures:
+            subprocess.run([str(apk), "--keys-dir", str(keys), "verify", str(package)],
+                           check=True, stdout=subprocess.DEVNULL)
         info = publisher.validate(package, kind, arch, route, names, apk)
         require(info["name"] not in metadata, f"duplicate package name: {info['name']}")
         metadata[info["name"]] = (info["version"], package.name, checksums[package.name])
@@ -130,7 +134,7 @@ def check_feed(namespace, arch, feed, kind, route, publisher, names, apk, usign,
     print(f"checked {namespace}/{arch}/{feed}: {len(packages)} packages")
 
 
-def check_tree():
+def check_tree(check_apk_signatures=True):
     contract_file = ROOT / "contract.json"
     deployed_contract = DATA_ROOT / "bin/contract.json"
     require(contract_file.is_file(), f"Git whitelist contract missing: {contract_file}")
@@ -143,7 +147,7 @@ def check_tree():
     apk, usign = sdk / "apk", sdk / "usign"
     require(apk.is_file() and usign.is_file() and keys.is_dir(), "SDK tools or signing keys missing")
     for row in FEEDS:
-        check_feed(*row, publisher, names, apk, usign, keys)
+        check_feed(*row, publisher, names, apk, usign, keys, check_apk_signatures)
     print("six feed directories, package metadata, indexes, signatures, and checksums agree")
 
 
@@ -179,7 +183,7 @@ if not re.fullmatch(r'git-[0-9a-f]{40}|git-pending', version):
 feeds = (('repo','x86_64','linkease-bin'),('repo','aarch64_cortex-a53','linkease-bin'),
          ('repo','all','linkease-noarch'),('repo-apk','x86_64','linkease-bin'),
          ('repo-apk','aarch64_generic','linkease-bin'),('repo-apk','all','linkease-noarch'))
-previous = {}
+previous = {'links': {}, 'retired': {}}
 for namespace, arch, feed in feeds:
     parent = root / namespace / arch
     if not parent.is_dir() or parent.is_symlink():
@@ -198,7 +202,8 @@ for namespace, arch, feed in feeds:
         raise SystemExit(f'refusing to replace a real path: {link}')
     else:
         old = None
-    previous[str(link)] = old
+    previous['links'][str(link)] = old
+    previous['retired'][str(base)] = sorted(path.name for path in base.iterdir()) if base.is_dir() else []
     target = base / version
     if target.is_symlink() or (target.exists() and not target.is_dir()):
         raise SystemExit(f'invalid sync target: {target}')
@@ -209,7 +214,7 @@ print(json.dumps(previous))
 
 
 REMOTE_ACTIVATE = r'''
-import base64, fcntl, json, os, pathlib, re, sys
+import base64, fcntl, json, os, pathlib, re, shutil, sys
 root = pathlib.Path('/home/openwrt-store')
 version = sys.argv[1]
 previous = json.loads(base64.urlsafe_b64decode(sys.argv[2]).decode())
@@ -218,7 +223,7 @@ if not re.fullmatch(r'git-[0-9a-f]{40}', version):
 lock = open(root / 'shared/linkease-feed.lock', 'a+')
 fcntl.flock(lock, fcntl.LOCK_EX)
 switches = []
-for name, old in previous.items():
+for name, old in previous['links'].items():
     link = pathlib.Path(name)
     if not link.is_relative_to(root) or link.parent.parent.name not in ('repo', 'repo-apk'):
         raise SystemExit(f'invalid feed link: {link}')
@@ -231,6 +236,24 @@ for name, old in previous.items():
     switches.append((link, target, old))
 if len(switches) != 6:
     raise SystemExit('expected six feeds')
+retired = []
+for link, target, _ in switches:
+    base = target.parent
+    if not base.is_dir() or base.is_symlink():
+        raise SystemExit(f'invalid release base: {base}')
+    actual = {path.name for path in base.iterdir()} - {version}
+    expected = set(previous['retired'][str(base)]) - {version}
+    if actual != expected:
+        raise SystemExit(f'release set changed during sync: {base}')
+    for name in sorted(expected):
+        candidate = base / name
+        if (not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,63}', candidate.name) or
+                candidate.is_symlink() or not candidate.is_dir()):
+            raise SystemExit(f'unsafe retired release: {candidate}')
+        for sibling in link.parent.iterdir():
+            if sibling != link and sibling.is_symlink() and sibling.resolve() == candidate.resolve():
+                raise SystemExit(f'retired release is still linked: {candidate}')
+        retired.append(candidate)
 changed = []
 try:
     for link, target, old in switches:
@@ -249,7 +272,10 @@ except Exception:
             os.symlink(old, temp)
             os.replace(temp, link)
     raise
-print('activated', version, 'for', len(changed), 'feeds')
+for candidate in retired:
+    shutil.rmtree(candidate)
+print('activated', version, 'for', len(changed), 'feeds; removed', len(retired),
+      'retired release directories')
 '''
 
 
@@ -265,9 +291,10 @@ def sync(dry_run):
     for namespace, arch, feed, _, _ in FEEDS:
         source = feed_path(namespace, arch, feed)
         destination = target_path(namespace, arch, feed, version)
-        if dry_run and previous[str(Path('/home/openwrt-store') / namespace / arch / feed)]:
+        old = previous['links'][str(Path('/home/openwrt-store') / namespace / arch / feed)]
+        if dry_run and old:
             destination = str(Path('/home/openwrt-store') / namespace / arch /
-                              previous[str(Path('/home/openwrt-store') / namespace / arch / feed)])
+                              old)
         command = ["rsync", "-a", "--no-owner", "--no-group", "--delete", "--itemize-changes",
                    "-e", f"ssh -o BatchMode=yes -p {PORT}"]
         if dry_run:

@@ -11,7 +11,7 @@
 | `repo-apk/aarch64_generic/linkease-bin/` | `/home/openwrt-store/repo-apk/aarch64_generic/linkease-bin/` |
 | `repo-apk/all/linkease-noarch/` | `/home/openwrt-store/repo-apk/all/linkease-noarch/` |
 
-当前白名单覆盖 28 个插件类别、63 个包名；`dsh-native`、`dsh-docker`、`quickstart-netpolicy` 尚未发布，不是同步遗漏。调整白名单时，先修改并提交本仓库的 `contract.json`，再将同一文件部署到相邻的 `linkease-bins/bin/contract.json`，然后编译新包。
+当前白名单覆盖 28 个插件类别、64 个包名；`dsh-docker`、`quickstart-netpolicy` 尚未发布，不是同步遗漏。调整白名单时，先修改并提交本仓库的 `contract.json`，再将同一文件部署到相邻的 `linkease-bins/bin/contract.json`，然后编译新包。
 
 ## 人工同步
 
@@ -30,7 +30,9 @@ python3 scripts/sync.py sync
 
 首次导入的文件已经与当前公开源一致。提交并推送首次目录镜像后，无需为相同内容执行实际 `sync`；从下一次文件变更开始按以上流程同步。
 
-`check` 校验六个目录的文件清单、SHA-256、IPK/APK 索引和签名，以及已部署的白名单副本。实际 `sync` 要求干净的 `main` 与 `origin/main` 相同。脚本只对六个固定的目标目录运行 `rsync --delete`，先同步到以 Git 提交哈希命名的服务器版本目录，核对后切换六个公开软链接。旧版本目录不被本脚本删除。公开目录的内容与 Git 对应目录一致；服务器上其他目录不在删除范围内。
+`check` 校验六个目录的文件清单、SHA-256、IPK 索引签名、APK 文件和索引签名，以及已部署的白名单副本。实际 `sync` 要求干净的 `main` 与 `origin/main` 相同。脚本只对六个固定的目标目录运行 `rsync --delete`，先同步到以 Git 提交哈希命名的服务器版本目录，核对后切换六个公开软链接，最后删除这些源目录下未被引用的旧版本目录。公开目录的内容与 Git 对应目录一致；服务器上其他目录不在删除范围内。
+
+旧 APK 文件如仍由 SDK 临时密钥签署，可在干净的 `main` 上预览 `python3 scripts/resign_apks.py`，再执行 `python3 scripts/resign_apks.py --apply`。该操作使用发布密钥重新签署 APK、重建索引和校验和，之后需要提交、推送并人工同步。
 
 `openwrt-sdk-builder` 的 `build-git` 把两种格式的包放到相邻 `linkease-bins/staging/<BUILD_ID>/`，**不会直接改动此 Git 仓库**。两个平台编译完成后，在本仓库目录运行：
 
@@ -40,9 +42,9 @@ python3 scripts/import_build.py <arm64-BUILD_ID> <x64-BUILD_ID> --apply
 python3 scripts/sync.py check
 ```
 
-第一条只预览文件变化；`--apply` 才把包、重新签名的索引写入六个 Git 目录。未变化的目录保留原索引，随后人工检查、提交和推送，再执行 `sync --dry-run` 与 `sync`。也可以只导入一个平台的 Build ID；另一平台的现有包会保留。其他软件包仍按 `istore-repo` Actions 发布；白名单包只从本仓库的六个直达源提供。`istore-repo` 的 `isfeeds.conf` 已列出直达源。
+第一条只预览文件变化；`--apply` 使用发布密钥重新签署新 APK 文件、生成签名索引，再写入六个 Git 目录。未变化的目录保留原索引，随后人工检查、提交和推送，再执行 `sync --dry-run` 与 `sync`。也可以只导入一个平台的 Build ID；另一平台的现有包会保留。其他软件包仍按 `istore-repo` Actions 发布；白名单包只从本仓库的六个直达源提供。`istore-repo` 的 `isfeeds.conf` 已列出直达源。
 首次导入有文件变化时，先将本脚本和 README 的改动提交；`--apply` 写入变更前要求 Git 工作区干净。产物与 Git 完全一致时，`--apply` 安全地结束，不修改工作区。
 
 如果服务器文件误删，可从 Git 恢复并运行 `sync`。若要回滚到旧内容，在 `main` 上创建一个恢复旧文件的提交、推送，然后运行 `sync`；已安装更高版本的设备不会因索引回滚自动降级。
 
-服务器的完整版本目录建议至少保留 30 天，并保留当前和上一可用版本；本脚本不自动清理。签名私钥、SDK、构建缓存和暂存目录都不进入本仓库。
+服务器的六个直达源仅保留当前版本目录；需要回滚时从 Git 恢复并重新同步。签名私钥、SDK、构建缓存和暂存目录都不进入本仓库。

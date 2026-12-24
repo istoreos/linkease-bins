@@ -2,6 +2,7 @@
 """Turn verified SDK staging builds into the six Git feed directories."""
 
 import argparse
+import json
 import os
 import re
 import shutil
@@ -90,6 +91,24 @@ def assemble(build_ids, target):
     return seen
 
 
+def sign_apk(package):
+    apk = sync.DATA_ROOT / ".tools/sdk/staging_dir/host/bin/apk"
+    keys = sync.DATA_ROOT / ".keys"
+    command = [str(apk), "--allow-untrusted", "adbdump", "--format", "json", str(package)]
+    before = json.loads(subprocess.check_output(command, text=True))["info"]
+    subprocess.run([str(apk), "--allow-untrusted", "adbsign", "--reset-signatures",
+                    "--sign-key", str(keys / "private-key.pem"), str(package)], check=True)
+    subprocess.run([str(apk), "--keys-dir", str(keys), "verify", str(package)],
+                   check=True, stdout=subprocess.DEVNULL)
+    after = json.loads(subprocess.check_output(command, text=True))["info"]
+    require(before == after, f"APK metadata changed while signing: {package.name}")
+
+
+def sign_apks(aggregate):
+    for package in sorted(aggregate.glob("apk/*/*.apk")):
+        sign_apk(package)
+
+
 def prepare(aggregate, temporary):
     previous = temporary / "previous"
     for namespace, arch, feed, kind, _ in sync.FEEDS:
@@ -168,6 +187,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="linkease-import-", dir=sync.DATA_ROOT / "staging") as name:
         temporary = Path(name)
         packages = assemble(args.build_ids, temporary / "aggregate")
+        sign_apks(temporary / "aggregate")
         mirror = prepare(temporary / "aggregate", temporary)
         delta = changes(mirror)
         print(f"staged {len(packages)} distinct IPK/APK packages from {len(args.build_ids)} build(s)")
