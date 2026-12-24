@@ -115,6 +115,20 @@ SHA256sum: 44b2a20332661a73b2e79f71b277c897f3f9ef1cb30fb2eb07dd327b52b82c99
 Description:  Runs pinned Standard Native or existing Docker profiles on an authenticated
  Web port. Data, workspaces and shared runtime remain on persistent storage.
 
+Package: dsh-native
+Version: 0.2.1-6
+Depends: dsh (>=0.2.1-6), mise-runtime (>=0.1.1-4), bubblewrap (>=0.13.1-1), libc, dsh, mise-runtime, bubblewrap, git, git-http, libstdcpp6, libatomic1
+Source: feeds/apps_root/applications/dsh
+SourceName: dsh-native
+Section: utils
+SourceDateEpoch: 1797869650
+Architecture: x86_64
+Installed-Size: 206
+Filename: dsh-native_0.2.1-6_x86_64.ipk
+Size: 1084
+SHA256sum: 23207036a47df6460731bee52e670e7c862008b2397d5cb72228c02ddb05a8ad
+Description:  DSH Native runtime dependencies
+
 Package: fastnet
 Version: 0.8.10-3
 Depends: libc, linkease-app-entry

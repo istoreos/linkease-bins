@@ -89,6 +89,17 @@ SHA256sum: 08a205bc5365bbaea089c9330779a206b02b737210abed60146f61f032406014
 Description:  Runs pinned Standard Native or existing Docker profiles on an authenticated
  Web port. Data, workspaces and shared runtime remain on persistent storage.
 
+Package: dsh-native
+Version: 0.2.1-6
+Depends: dsh (>=0.2.1-6), mise-runtime (>=0.1.1-4), bubblewrap (>=0.13.1-1), libc, dsh, mise-runtime, bubblewrap, git, git-http, libstdcpp6, libatomic1
+Section: utils
+Architecture: aarch64_cortex-a53
+Installed-Size: 206
+Filename: dsh-native_0.2.1-6_aarch64_cortex-a53.ipk
+Size: 1091
+SHA256sum: 0799adc05d6f163a3ea824f8bca4f058f27ec6b7f431274fcb40a1808ec18a4c
+Description:  DSH Native runtime dependencies
+
 Package: fastnet
 Version: 0.8.10-3
 Depends: libc, linkease-app-entry
