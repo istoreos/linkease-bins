@@ -119,32 +119,32 @@ SHA256sum: 6733dba731917b8dc3bd10a11e0891463764d43718c687a0e797c3c7389a841b
 Description:  Docker Manager provides a LinkEase Desktop web module and HTTP API for Docker management.
 
 Package: dsh
-Version: 0.2.1-6
-Depends: libc, ca-bundle, linkease-app-entry, lua, luci-lib-jsonc, luci-lib-nixio, curl, tar, jsonfilter, flock, coreutils-timeout, coreutils-stat
+Version: 0.2.1-7
+Depends: mise-runtime (>=0.1.1-4), libc, ca-bundle, linkease-app-entry, lua, luci-lib-jsonc, luci-lib-nixio, curl, tar, jsonfilter, flock, coreutils, coreutils-timeout, coreutils-stat, mise-runtime
 Source: feeds/apps_root/applications/dsh
 SourceName: dsh
 Section: utils
-SourceDateEpoch: 1797869650
+SourceDateEpoch: 1798104740
 Architecture: x86_64
-Installed-Size: 113894
-Filename: dsh_0.2.1-6_x86_64.ipk
-Size: 115397
-SHA256sum: 44b2a20332661a73b2e79f71b277c897f3f9ef1cb30fb2eb07dd327b52b82c99
+Installed-Size: 113892
+Filename: dsh_0.2.1-7_x86_64.ipk
+Size: 115404
+SHA256sum: 0289423ff7702ddf0b2e563e70f9b899c5259786f69f29b477ac0e100b2f00a9
 Description:  Runs pinned Standard Native or existing Docker profiles on an authenticated
  Web port. Data, workspaces and shared runtime remain on persistent storage.
 
 Package: dsh-native
-Version: 0.2.1-6
-Depends: dsh (>=0.2.1-6), mise-runtime (>=0.1.1-4), bubblewrap (>=0.13.1-1), libc, dsh, mise-runtime, bubblewrap, git, git-http, libstdcpp6, libatomic1
+Version: 0.2.1-7
+Depends: dsh (>=0.2.1-7), mise-runtime (>=0.1.1-4), bubblewrap (>=0.13.1-1), libc, dsh, mise-runtime, bubblewrap, git, git-http, libstdcpp6, libatomic1
 Source: feeds/apps_root/applications/dsh
 SourceName: dsh-native
 Section: utils
-SourceDateEpoch: 1797869650
+SourceDateEpoch: 1798104740
 Architecture: x86_64
-Installed-Size: 206
-Filename: dsh-native_0.2.1-6_x86_64.ipk
-Size: 1084
-SHA256sum: 23207036a47df6460731bee52e670e7c862008b2397d5cb72228c02ddb05a8ad
+Installed-Size: 208
+Filename: dsh-native_0.2.1-7_x86_64.ipk
+Size: 1086
+SHA256sum: fffd3e2a35325e012e88cd5301d4523863759dc5bc3f174aa90e1ef175c8f2b7
 Description:  DSH Native runtime dependencies
 
 Package: fastnet
