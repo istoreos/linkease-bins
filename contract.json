@@ -62,7 +62,7 @@
       "noarch": []
     },
     "kaiplus": {
-      "arch": ["kaiplus", "kaiplus-sandbox"],
+      "arch": ["kaiplus", "kaiplus-sandbox", "bubblewrap"],
       "noarch": ["luci-app-kaiplus", "luci-i18n-kaiplus-zh-cn"]
     },
     "linkmount": {
@@ -114,9 +114,7 @@
       "noarch": []
     }
   },
-  "source_exceptions": {
-    "bubblewrap": "Third-party dependency; remains in the Actions feed."
-  },
+  "source_exceptions": {},
   "legacy_only": {
     "luci-app-kai": "Published in the old feed, absent from the selected app source tree; retain for old installations."
   },
