@@ -31,6 +31,20 @@ Size: 10421817
 SHA256sum: e3214c4120ae889e279a8352c6dd8bb0198749a59b1500fcfdb11b9dcfa865ab
 Description:  Baidu NAS SDK runtime files used by BaiduDrive.
 
+Package: bubblewrap
+Version: 0.13.1-1
+Depends: libc
+License: LGPL-2.0-or-later AND BSD-3-Clause
+Section: utils
+Architecture: x86_64
+Installed-Size: 48420
+Filename: bubblewrap_0.13.1-1_x86_64.ipk
+Size: 48978
+SHA256sum: 391c1503b8e201b8421fe8232c89ac88b71e0cf5b45f6d10ba5ee7b95a349b57
+Description:  Linux namespace sandbox backend for explicitly confined KAIPlus execution.
+ Installing this package does not change KAIPlus approval or execution policy.
+ The kernel must support the namespace operations; KAIPlus probes actual startup.
+
 Package: changeguard
 Version: 0.3.6-1
 Depends: linkspace (>=0.3.3-4), libc, linkspace, block-mount, ucode
