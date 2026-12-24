@@ -263,25 +263,25 @@ SHA256sum: ded70534dceb29cafd5f2755f6a3f5ffe70893284c4ed8955534503f2541321e
 Description:  Common LinkEase binary tools shared by LinkEase editions.
 
 Package: linkeasefull
-Version: 3.0.33-aa64-1
+Version: 3.1.0-aa64-3
 Depends: linkease-common-bin (>=1.7.6~0), libc, linkease-app-entry, linkeasefull-web, linkease-common-bin, ca-bundle, cifsmount, kmod-fs-cifs
 Section: net
-Architecture: all
-Installed-Size: 45711075
-Filename: linkeasefull_3.0.33-aa64-1_all.ipk
-Size: 45420963
-SHA256sum: 941a91b1714c16171e1062c54656851b485c22dcf978dd0bc9c5bbcfaf8aa3af
+Architecture: aarch64_cortex-a53
+Installed-Size: 45725070
+Filename: linkeasefull_3.1.0-aa64-3_aarch64_cortex-a53.ipk
+Size: 45432518
+SHA256sum: 67ec4d1c5805ed7ba9130a7b96dde541a98226147f063093ea4a127e408c1043
 Description:  LinkEase Full provides the local web desktop entry for LinkEase and reuses the shared LinkEase file entry.
 
 Package: linkeasefull-web
-Version: 0.1.42-1
+Version: 0.1.43-1
 Depends: libc
 Section: net
 Architecture: all
-Installed-Size: 1681078
-Filename: linkeasefull-web_0.1.42-1_all.ipk
-Size: 1678356
-SHA256sum: 401849cf91db14a0b7def95204516797f33ffd0c798ad11f192c52958df345d7
+Installed-Size: 1683068
+Filename: linkeasefull-web_0.1.43-1_all.ipk
+Size: 1680495
+SHA256sum: 97d58c1332dc9aa09f9b0bc5fa7e85f4ba01a4616a5c7edb3ea00c3ea2051165
 Description:  Architecture-independent offline desktop and independent LinkEase NAS UI.
 
 Package: linkease-runtime-transition
