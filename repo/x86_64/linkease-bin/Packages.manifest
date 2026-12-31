@@ -148,17 +148,17 @@ SHA256sum: fffd3e2a35325e012e88cd5301d4523863759dc5bc3f174aa90e1ef175c8f2b7
 Description:  DSH Native runtime dependencies
 
 Package: fail2banop
-Version: 1.0.2-1
+Version: 1.0.3-1
 Depends: libc, firewall4, nftables-json
 Source: feeds/apps_root/applications/fail2banop
 SourceName: fail2banop
 Section: net
-SourceDateEpoch: 1798705611
+SourceDateEpoch: 1798715455
 Architecture: x86_64
-Installed-Size: 1664860
-Filename: fail2banop_1.0.2-1_x86_64.ipk
-Size: 1661984
-SHA256sum: de1d4dab4dfb42279025fc470a0bb056dd98d9587926c2a3561af36bd244e1e1
+Installed-Size: 1967183
+Filename: fail2banop_1.0.3-1_x86_64.ipk
+Size: 1964236
+SHA256sum: 4447ad43939a9eb61f27d3866aca3437f2f2c070b660fb235f1421de8f69a0fd
 Description:  Auto ban ip if the login is failed
 
 Package: fastnet

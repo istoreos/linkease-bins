@@ -115,14 +115,14 @@ SHA256sum: f784a546106de145d603a7b6388c961a3f1ababf5123c0d3b0288c1e3c0a8ace
 Description:  DSH Native runtime dependencies
 
 Package: fail2banop
-Version: 1.0.2-1
+Version: 1.0.3-1
 Depends: libc, firewall4, nftables-json
 Section: net
 Architecture: aarch64_cortex-a53
-Installed-Size: 1520888
-Filename: fail2banop_1.0.2-1_aarch64_cortex-a53.ipk
-Size: 1517033
-SHA256sum: 28d24e6d963edc300137c26dfdfd77666a0a97efd1e106970d8062336e375f53
+Installed-Size: 1792576
+Filename: fail2banop_1.0.3-1_aarch64_cortex-a53.ipk
+Size: 1788204
+SHA256sum: 67cedbeedf5710b36a387b9e69026cc90dc114ab0fbf2d3f69b57b1911b7d9f5
 Description:  Auto ban ip if the login is failed
 
 Package: fastnet
