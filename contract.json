@@ -112,6 +112,10 @@
     "vmease": {
       "arch": ["vmease"],
       "noarch": []
+    },
+    "fail2banop": {
+      "arch": ["fail2banop"],
+      "noarch": ["luci-app-fail2banop"]
     }
   },
   "source_exceptions": {},
