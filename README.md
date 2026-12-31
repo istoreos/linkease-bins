@@ -11,7 +11,7 @@
 | `repo-apk/aarch64_generic/linkease-bin/` | `/home/openwrt-store/repo-apk/aarch64_generic/linkease-bin/` |
 | `repo-apk/all/linkease-noarch/` | `/home/openwrt-store/repo-apk/all/linkease-noarch/` |
 
-当前白名单覆盖 28 个插件类别、64 个包名；`dsh-docker`、`quickstart-netpolicy` 尚未发布，不是同步遗漏。调整白名单时，先修改并提交本仓库的 `contract.json`，再将同一文件部署到相邻的 `linkease-bins/bin/contract.json`，然后编译新包。
+当前白名单覆盖 28 个插件类别、64 个包名；`dsh-docker` 尚未导入；`quickstart-netpolicy` 已按独立包导入本仓库。公网源内容以最近一次同步结果为准。调整白名单时，先修改并提交本仓库的 `contract.json`，再将同一文件部署到相邻的 `linkease-bins/bin/contract.json`，然后编译新包。
 
 ## 人工同步
 
@@ -48,3 +48,16 @@ python3 scripts/sync.py check
 如果服务器文件误删，可从 Git 恢复并运行 `sync`。若要回滚到旧内容，在 `main` 上创建一个恢复旧文件的提交、推送，然后运行 `sync`；已安装更高版本的设备不会因索引回滚自动降级。
 
 服务器的六个直达源仅保留当前版本目录；需要回滚时从 Git 恢复并重新同步。签名私钥、SDK、构建缓存和暂存目录都不进入本仓库。
+
+## Quickstart NetPolicy 独立更新
+
+`quickstart-netpolicy` 使用自己的版本号，可以只导入该包，无需同时更新
+`quickstart` 或 `luci-app-quickstart`。白名单中的插件分类不构成整组发布约束。
+后续独立构建任务仅选择 `packages: ["quickstart-netpolicy"]`，并在每次发布时
+确认源码分支、版本、两种架构与两种格式的验收证据。
+
+本次导入 IPK `0.2.1-rc20261113-1`、APK `0.2.1_rc20261113-r1`，
+包含 x86_64、ARM64 共四个包。它们提取自已验收的
+`quickstart-0.19.4-x64-20261231T035600Z` 和
+`quickstart-0.19.4-arm64-20261231T035600Z`，本次未重新编译或修改版本。
+新 APK 已重新使用生产发布密钥签署；Quickstart、LuCI 及其他包保持不变。

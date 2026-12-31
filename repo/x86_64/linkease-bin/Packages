@@ -364,6 +364,18 @@ Size: 5021342
 SHA256sum: 56ebfe2f96397fa70966678dc3c468f8089e0beee6010ff63a9c9ba03318de55
 Description:  Quickstart is a dashboard & user guide
 
+Package: quickstart-netpolicy
+Version: 0.2.1-rc20261113-1
+Depends: libc, ca-bundle
+Section: net
+Architecture: x86_64
+Installed-Size: 2734321
+Filename: quickstart-netpolicy_0.2.1-rc20261113-1_x86_64.ipk
+Size: 2724635
+SHA256sum: 44fced203d163d0a68857449b8b998720622bdc85e7dadfce411bf750d1d804f
+Description:  Independent eBPF network-policy engine for Quickstart device rate limits.
+ It uses its own binary, port, data files and kernel maps and does not replace Bandix.
+
 Package: sunpanel
 Version: 1.3.1-7
 Depends: libc, ubus, uci, bash
