@@ -42,6 +42,17 @@ Size: 6966
 SHA256sum: 657553e83a4ea8c56d7415c0891442d2971a0bb5e0ed3da862f94f043e7a347a
 Description:  LuCI support for DSH
 
+Package: luci-app-fail2banop
+Version: 1.0.2
+Depends: libc, fail2banop
+Section: luci
+Architecture: all
+Installed-Size: 1689
+Filename: luci-app-fail2banop_1.0.2_all.ipk
+Size: 2651
+SHA256sum: b6b22acc6e103661475e752987855c3f245e6fd75b06ef30f527d64eb00b5ee7
+Description:  LuCI configuration for Fail2Ban OpenWrt
+
 Package: luci-app-fastnet
 Version: 0.8.10-r1
 Depends: fastnet (>=0.8.10-1), libc, fastnet, luci-lib-linkeaseauth, linkease-app-entry

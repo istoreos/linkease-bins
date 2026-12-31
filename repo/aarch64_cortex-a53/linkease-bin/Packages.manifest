@@ -147,6 +147,20 @@ Size: 1093
 SHA256sum: f784a546106de145d603a7b6388c961a3f1ababf5123c0d3b0288c1e3c0a8ace
 Description:  DSH Native runtime dependencies
 
+Package: fail2banop
+Version: 1.0.2-1
+Depends: libc, firewall4, nftables-json
+Source: feeds/apps_root/applications/fail2banop
+SourceName: fail2banop
+Section: net
+SourceDateEpoch: 1798705611
+Architecture: aarch64_cortex-a53
+Installed-Size: 1520888
+Filename: fail2banop_1.0.2-1_aarch64_cortex-a53.ipk
+Size: 1517033
+SHA256sum: 28d24e6d963edc300137c26dfdfd77666a0a97efd1e106970d8062336e375f53
+Description:  Auto ban ip if the login is failed
+
 Package: fastnet
 Version: 0.8.10-3
 Depends: libc, linkease-app-entry

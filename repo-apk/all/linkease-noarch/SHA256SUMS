@@ -2,6 +2,7 @@ cbd8c352d3c66f1fe2a5d7e27adaef26cb897835a139b7246fe2617a6077443f  luci-app-agent
 6d40fc0104016244251f16ef25bc8422327e771088fe2ee06bea1dbad5d74bbc  luci-app-baidudrive-1.0.1-r1.apk
 bcc48999d1333aec4a3d889bd774a71e89e63590f8dd8809d51b0b536c9b89f2  luci-app-dockermanager-0.1.2-r3.apk
 e638a163265511a3bead9890c7e53565f7ebabcdefec941fffce2a8777dd6d0b  luci-app-dsh-1.1.0-r2.apk
+a32d21f5bc35d826443c4cd4a815fbc6ba1ef43f0b79db2f714f8e0dd6f83503  luci-app-fail2banop-1.0.2-r1.apk
 36c4f71d671cfcecd4c3e3f811d0082183df6209966aa46e53ce244001c688c9  luci-app-fastnet-0.8.10-r1.apk
 ddea94e1e617e29b7f12e3197b73d74107566024af30bbb7bc012a9480663589  luci-app-hermes-1.0.1-r1.apk
 a6f484cdb7b0756cb001fa5a478ee1d6ddf7acf4139639c392a20c3f1ccf1bbf  luci-app-istoreenhance-0.9.2-r1.apk
@@ -26,4 +27,4 @@ c43fc8a53c98cdceacfbc9b5f70982512ef87bd2ea92daacbd8ec082c58a6be5  luci-i18n-link
 5d4c079b33a7d5795dca30c8ecbb3294748ae0226b9bf316166762cb70ed1a98  luci-i18n-quickstart-zh-cn-26.247.42887~c3af221.apk
 79861749eb59689c32b19a3fff4f681fda87587ea1290ebb40eba0727ec3bbd1  luci-lib-linkeaseauth-1.2.1-r6.apk
 b8a0d2f37b621d55fa4ec37fd898609ac349b75fa550efce9f61138b1b898531  luci-lib-linkeasefile-2.1.70-r4.apk
-d6453e095b13cb400c74fefae5a7e163f4255d55d26c1bef030b5bf1f914beab  packages.adb
+7633fd799ed840fa49bfe9b84877f2ac9d86fe3080d4c7e6f647d058b785a8fc  packages.adb
